@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us Section</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+ <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #ffffff;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+/* HEADER */
+header{
+  width:100%;
+  background:#e9e9e9;
+  padding:15px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:2px;
+  font-family: "Segoe Script", cursive; 
+}
+
+nav{
+  display:flex;
+  gap:35px;
+  align-items:center;
+}
+
+nav a{
+  text-decoration:none;
+  color:#222;
+  font-weight:500;
+}
+
+.icons{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.login-btn{
+  background:#333;
+  color:white;
+  padding:10px 22px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* MODAL COMMON */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  background:white;
+  width:90%;
+  max-width:450px;
+  padding:30px;
+  border-radius:12px;
+  position:relative;
+  text-align:center;
+}
+
+.close{
+  position:absolute;
+  top:15px;
+  right:15px;
+  cursor:pointer;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin:10px 0;
+}
+
+.primary-btn{
+  background:#ff6b5c;
+  border:none;
+  color:white;
+  padding:14px;
+  width:100%;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.links{
+  font-size:12px;
+  margin-top:15px;
+}
+
+.links a{
+  color:black;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{
+    display:none;
+  }
+}
+
+/* About Section */
+.about-section {
+  width: 100%;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Title */
+.about-title {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 50px;
+  color: #0f172a;
+}
+
+/* Image Wrapper */
+.about-image-wrapper {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Image */
+.about-image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-title {
+    font-size: 28px;
+    margin-bottom: 35px;
+  }
+
+  .about-section {
+    padding: 60px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-title {
+    font-size: 24px;
+  }
+}
+.about-content {
+  max-width: 900px;
+  margin: 60px auto 0;
+  padding: 0 20px;
+}
+
+.about-content p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #0f172a;
+  margin-bottom: 30px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .about-content {
+    margin-top: 40px;
+  }
+
+  .about-content p {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .about-content p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+.footer {
+  background: #2f2f2f;
+  color: #ccc;
+  padding: 60px 40px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer h3 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer h4 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer ul li {
+  font-size: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.socials {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.socials i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3b3b3b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+ </style>
+</head>
+<body>
+<header>
+  <div class="logo">Fashion World</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="icons">
+   <a href="cart.html">
+  <i class="fa fa-cart-shopping" style="color:black;"></i>
+</a>
+    <i class="fa fa-user" id="profileIcon" style="cursor:pointer"></i>
+    <button class="login-btn" id="loginBtn">Login</button>
+  </div>
+</header>
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal('profileModal')">✖</span>
+    <h2>Welcome to</h2>
+    <h3>Luxury Fashion World</h3>
+
+    <p>Please Enter Your Mobile Number</p>
+    <input type="text" placeholder="+91 Mobile number">
+
+    <div class="links">
+      This site is protected by reCAPTCHA and the
+      <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
+      and
+      <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a>
+      apply.
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal('loginModal')">✖</span>
+    <h1>LOGIN</h1>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="primary-btn" onclick="login()">Login</button>
+    <p id="error" style="color:red;margin-top:10px;"></p>
+  </div>
+</div>
+
+<script>
+const profileIcon = document.getElementById("profileIcon");
+const loginBtn = document.getElementById("loginBtn");
+
+profileIcon.onclick = () => openModal("profileModal");
+loginBtn.onclick = () => openModal("loginModal");
+
+function openModal(id){
+  document.getElementById(id).classList.add("active");
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("active");
+}
+
+/* DEMO AUTH */
+function login(){
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if(user === "admin" && pass === "1234"){
+    alert("Login Successful");
+    closeModal("loginModal");
+  }else{
+    error.innerText = "Invalid Credentials";
+  }
+}
+</script>
+
+  <section class="about-section">
+    <h2 class="about-title">About Us</h2>
+
+    <div class="about-image-wrapper">
+      <img src="about.png" alt="About Us Image" />
+    </div>
+  </section>
+
+ <section class="about-content">
+  <p>
+    We are a modern fashion brand focused on creating stylish, comfortable, and
+    high-quality clothing for everyday life. Our goal is to offer designs that
+    are both trendy and timeless, giving customers confidence in every outfit
+    they wear.
+  </p>
+
+  <p>
+    We believe in using good materials, sustainable practices, and thoughtful
+    craftsmanship. Every piece we create is made with attention to detail and a
+    passion for fashion.
+  </p>
+
+  <p>
+    Our team brings together creativity, experience, and fresh ideas to deliver
+    the best for our customers. We’re committed to offering a smooth shopping
+    experience and products that inspire your personal style.
+  </p>
+
+  <p>
+    Thank you for being a part of our journey. Together, we continue to shape a
+    better and more stylish future.
+  </p>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>LUXE.</h3>
+      <p>
+        Premium fashion for the modern connoisseur. Elevate your style
+        with our curated collections.
+      </p>
+      <div class="socials">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-facebook"></i>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>

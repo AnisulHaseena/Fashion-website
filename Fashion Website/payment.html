@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fashion World</title>
+
+<!-- Poppins Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+/* HEADER */
+header{
+  width:100%;
+  background:#e9e9e9;
+  padding:15px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:2px;
+  font-family: "Segoe Script", cursive; 
+}
+
+nav{
+  display:flex;
+  gap:35px;
+  align-items:center;
+}
+
+nav a{
+  text-decoration:none;
+  color:#222;
+  font-weight:500;
+}
+
+.icons{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.login-btn{
+  background:#333;
+  color:white;
+  padding:10px 22px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* MODAL COMMON */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  background:white;
+  width:90%;
+  max-width:450px;
+  padding:30px;
+  border-radius:12px;
+  position:relative;
+  text-align:center;
+}
+
+.close{
+  position:absolute;
+  top:15px;
+  right:15px;
+  cursor:pointer;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin:10px 0;
+}
+
+.primary-btn{
+  background:#ff6b5c;
+  border:none;
+  color:white;
+  padding:14px;
+  width:100%;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.links{
+  font-size:12px;
+  margin-top:15px;
+}
+
+.links a{
+  color:black;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{
+    display:none;
+  }
+}
+.payment-wrapper {
+  padding: 40px;
+}
+
+.payment-container {
+  display: flex;
+  gap: 50px;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+}
+
+.card {
+  width: 280px;
+  height: 160px;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #1e00ff, #00aaff);
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+}
+
+.amount {
+  color: #ff6b5e;
+}
+
+.form-side input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.fill-btn {
+  background: #ff6b5e;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btns {
+  margin-top: 20px;
+}
+
+.cancel {
+  padding: 12px 25px;
+  border: 1px solid #3366ff;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pay {
+  padding: 12px 25px;
+  background: #ff6b5e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+@media(max-width:768px){
+  .payment-container {
+    flex-direction: column;
+  }
+}
+.footer {
+  background: #2f2f2f;
+  color: #ccc;
+  padding: 60px 40px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer h3 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer h4 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer ul li {
+  font-size: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.socials {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.socials i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3b3b3b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Fashion World</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="icons">
+    <a href="cart.html">
+  <i class="fa fa-cart-shopping" style="color:black;"></i>
+</a>
+    <i class="fa fa-user" id="profileIcon" style="cursor:pointer"></i>
+    <button class="login-btn" id="loginBtn">Login</button>
+  </div>
+</header>
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal('profileModal')">✖</span>
+    <h2>Welcome to</h2>
+    <h3>Luxury Fashion World</h3>
+
+    <p>Please Enter Your Mobile Number</p>
+    <input type="text" placeholder="+91 Mobile number">
+
+    <div class="links">
+      This site is protected by reCAPTCHA and the
+      <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a>
+      and
+      <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a>
+      apply.
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal('loginModal')">✖</span>
+    <h1>LOGIN</h1>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="primary-btn" onclick="login()">Login</button>
+    <p id="error" style="color:red;margin-top:10px;"></p>
+  </div>
+</div>
+
+<script>
+const profileIcon = document.getElementById("profileIcon");
+const loginBtn = document.getElementById("loginBtn");
+
+profileIcon.onclick = () => openModal("profileModal");
+loginBtn.onclick = () => openModal("loginModal");
+
+function openModal(id){
+  document.getElementById(id).classList.add("active");
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("active");
+}
+
+/* DEMO AUTH */
+function login(){
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if(user === "admin" && pass === "1234"){
+    alert("Login Successful");
+    closeModal("loginModal");
+  }else{
+    error.innerText = "Invalid Credentials";
+  }
+}
+</script>
+<section class="payment-wrapper">
+
+  <h1>Payment Details</h1>
+
+  <div class="payment-container">
+
+    <!-- CARD PREVIEW -->
+    <div class="card-side">
+      <div class="card">
+        <p id="cardNumberView">XXXX XXXX XXXX XXXX</p>
+        <div class="card-bottom">
+          <span id="nameView">NAME</span>
+          <span id="expView">MM/YY</span>
+        </div>
+      </div>
+
+      <h3>Payment amount <span class="amount">Rs.460</span></h3>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-side">
+      <label>Card holder name</label>
+      <input id="name" placeholder="Enter name">
+
+      <label>Card Number</label>
+      <input id="number" placeholder="0000 0000 0000 0000">
+
+      <div class="row">
+        <div>
+          <label>Expiry date</label>
+          <input id="exp" placeholder="MM/YY">
+        </div>
+        <div>
+          <label>CVV</label>
+          <input id="cvv" placeholder="000">
+        </div>
+      </div>
+
+      <button class="fill-btn" onclick="autoFill()">Auto Fill</button>
+
+      <div class="btns">
+        <button class="cancel" onclick="goBack()">Cancel</button>
+        <button class="pay" onclick="goConfirm()">Pay Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+<script>
+    const nameInput = document.getElementById("name");
+const numberInput = document.getElementById("number");
+const expInput = document.getElementById("exp");
+
+nameInput.oninput = () =>
+  document.getElementById("nameView").innerText =
+  nameInput.value || "NAME";
+
+numberInput.oninput = () =>
+  document.getElementById("cardNumberView").innerText =
+  numberInput.value || "XXXX XXXX XXXX XXXX";
+
+expInput.oninput = () =>
+  document.getElementById("expView").innerText =
+  expInput.value || "MM/YY";
+
+function autoFill() {
+  nameInput.value = "GAYATHIRI S";
+  numberInput.value = "9047 9485 2593 6046";
+  expInput.value = "12/30";
+  document.getElementById("cvv").value = "234";
+
+  nameInput.oninput();
+  numberInput.oninput();
+  expInput.oninput();
+}
+
+function goBack() {
+  window.location.href = "checkout.html";
+}
+
+function goConfirm() {
+  window.location.href = "confirm.html";
+}
+
+</script>
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>LUXE.</h3>
+      <p>
+        Premium fashion for the modern connoisseur. Elevate your style
+        with our curated collections.
+      </p>
+      <div class="socials">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-facebook"></i>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li>Women</li>
+        <li>Men</li>
+        <li>Accessories</li>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li>Customer Service</li>
+        <li>My Account</li>
+        <li>Find a store</li>
+        <li>Shipping & Returns</li>
+        <li>FAQ</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li>Our Story</li>
+        <li>Careers</li>
+        <li>Corporate Responsibility</li>
+        <li>Press</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
